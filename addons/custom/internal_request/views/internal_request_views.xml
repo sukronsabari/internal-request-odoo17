@@ -1,0 +1,162 @@
+<odoo>
+
+    <!-- ========================= -->
+    <!-- Tree View -->
+    <!-- ========================= -->
+    <record id="internal_request_tree" model="ir.ui.view">
+        <field name="name">internal.request.tree</field>
+        <field name="model">internal.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="vendor_id" />
+                <field name="requester_id" />
+                <field name="date_request" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Form View -->
+    <!-- ========================= -->
+    <record id="internal_request_form" model="ir.ui.view">
+        <field name="name">internal.request.form</field>
+        <field name="model">internal.request</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <!-- ========================= -->
+                <!-- HEADER -->
+                <!-- ========================= -->
+                <header>
+                    <!-- hidden technical fields -->
+                    <field name="state" invisible="1" />
+                    <field name="purchase_order_id" invisible="1" />
+                    <field name="has_receipts" invisible="1" />
+                    <field name="fully_received" invisible="1" />
+
+
+                    <!-- Buttons -->
+                    <button
+                        name="action_submit"
+                        string="Submit"
+                        type="object"
+                        groups="internal_request.group_internal_request_user"
+                        invisible="state != 'draft'" />
+
+                    <button
+                        name="action_approve_lvl1"
+                        string="Approve L1"
+                        type="object"
+                        groups="internal_request.group_internal_request_manager_lvl1"
+                        invisible="state != 'submitted'" />
+
+                    <button
+                        name="action_approve_lvl2"
+                        string="Final Approve"
+                        type="object"
+                        groups="internal_request.group_internal_request_manager_lvl2"
+                        invisible="state != 'approved_lvl1'" />
+
+                    <!-- <button
+                        name="action_reject"
+                        string="Reject"
+                        type="object"
+                    groups="internal_request.group_internal_request_manager_lvl1,internal_request.group_internal_request_manager_lvl2"
+                        invisible="state not in ('submitted','approved_lvl1')" /> -->
+                    <button
+                        name="%(action_internal_request_reject_wizard)d"
+                        string="Reject"
+                        type="action"
+                        groups="internal_request.group_internal_request_manager_lvl1,internal_request.group_internal_request_manager_lvl2"
+                        invisible="state not in ('submitted','approved_lvl1')"
+                    />
+
+
+                    <button
+                        name="action_create_po"
+                        string="Create Purchase Order"
+                        type="object"
+                        class="btn-primary"
+                        groups="internal_request.group_internal_request_manager_lvl2"
+                        invisible="state != 'approved' or purchase_order_id" />
+                    <button
+                        name="action_view_receipts"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        invisible="not has_receipts"
+                    >
+                        <field name="receipt_count" widget="statinfo" string="Receipts" />
+                    </button>
+
+                    <button
+                        name="action_cancel"
+                        string="Cancel"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state in ('done','cancelled')"
+                    />
+
+
+                    <!-- Statusbar -->
+                    <field name="state" widget="statusbar" />
+                </header>
+
+                <!-- ========================= -->
+                <!-- BODY -->
+                <!-- ========================= -->
+                <sheet>
+
+                    <!-- 🔑 helper field WAJIB ADA -->
+                    <field name="is_draft" invisible="1" />
+
+                    <group>
+                        <field name="name" readonly="1" />
+                        <field name="requester_id" readonly="1" />
+                        <field name="date_request" readonly="1" />
+                        <field
+                            name="vendor_id"
+                            domain="[('supplier_rank', '>', 0)]"
+                            readonly="not is_draft" />
+                        <field name="reject_reason" readonly="1"
+                            invisible="state != 'rejected'"
+                        />
+                    </group>
+
+                    <notebook>
+                        <page string="Items">
+                            <field name="line_ids">
+                                <tree editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="quantity" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Action -->
+    <!-- ========================= -->
+    <record id="internal_request_action" model="ir.actions.act_window">
+        <field name="name">Internal Requests</field>
+        <field name="res_model">internal.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- Menu -->
+    <!-- ========================= -->
+    <menuitem id="internal_request_menu_root" name="Internal Requests" />
+    <menuitem
+        id="internal_request_menu"
+        parent="internal_request_menu_root"
+        action="internal_request_action" />
+
+</odoo>

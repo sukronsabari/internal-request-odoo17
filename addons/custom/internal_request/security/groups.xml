@@ -1,0 +1,13 @@
+<odoo>
+    <record id="group_internal_request_user" model="res.groups">
+        <field name="name">Internal Request User</field>
+    </record>
+
+    <record id="group_internal_request_manager_lvl1" model="res.groups">
+        <field name="name">Internal Request Manager L1</field>
+    </record>
+
+    <record id="group_internal_request_manager_lvl2" model="res.groups">
+        <field name="name">Internal Request Manager L2</field>
+    </record>
+</odoo>

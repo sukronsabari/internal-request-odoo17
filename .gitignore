@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# Odoo runtime / data
+odoo/
+data/
+data/postgres/

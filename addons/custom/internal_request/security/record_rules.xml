@@ -1,0 +1,57 @@
+<odoo>
+    <!-- USER -->
+    <record id="rule_internal_request_user_own" model="ir.rule">
+        <field name="name">User: Own Request Only</field>
+        <field name="model_id" ref="model_internal_request" />
+        <field name="groups" eval="[(4, ref('internal_request.group_internal_request_user'))]" />
+        <field name="domain_force">[('requester_id', '=', user.id)]</field>
+    </record>
+
+    <!-- MANAGER L1 -->
+    <record id="rule_internal_request_manager_l1_all" model="ir.rule">
+        <field name="name">Manager L1: All Requests</field>
+        <field name="model_id" ref="model_internal_request" />
+        <field name="groups"
+            eval="[(4, ref('internal_request.group_internal_request_manager_lvl1'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- MANAGER L2 -->
+    <record id="rule_internal_request_manager_l2_all" model="ir.rule">
+        <field name="name">Manager L2: All Requests</field>
+        <field name="model_id" ref="model_internal_request" />
+        <field name="groups"
+            eval="[(4, ref('internal_request.group_internal_request_manager_lvl2'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- ========================= -->
+    <!-- INTERNAL REQUEST LINE -->
+    <!-- ========================= -->
+
+    <!-- USER -->
+    <record id="rule_internal_request_line_user_own" model="ir.rule">
+        <field name="name">User: Own Request Lines Only</field>
+        <field name="model_id" ref="model_internal_request_line" />
+        <field name="groups" eval="[(4, ref('internal_request.group_internal_request_user'))]" />
+        <field name="domain_force">[('request_id.requester_id', '=', user.id)]</field>
+    </record>
+
+    <!-- MANAGER L1 -->
+    <record id="rule_internal_request_line_manager_l1_all" model="ir.rule">
+        <field name="name">Manager L1: All Request Lines</field>
+        <field name="model_id" ref="model_internal_request_line" />
+        <field name="groups"
+            eval="[(4, ref('internal_request.group_internal_request_manager_lvl1'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- MANAGER L2 -->
+    <record id="rule_internal_request_line_manager_l2_all" model="ir.rule">
+        <field name="name">Manager L2: All Request Lines</field>
+        <field name="model_id" ref="model_internal_request_line" />
+        <field name="groups"
+            eval="[(4, ref('internal_request.group_internal_request_manager_lvl2'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<odoo>
+    <!-- Pivot View -->
+    <record id="view_internal_request_report_pivot" model="ir.ui.view">
+        <field name="name">internal.request.report.pivot</field>
+        <field name="model">internal.request.report</field>
+        <field name="arch" type="xml">
+            <pivot string="IR vs PO vs Receipt">
+                <field name="request_id" type="row"/>
+                <field name="vendor_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="total_requested" type="measure"/>
+                <field name="total_ordered" type="measure"/>
+                <field name="total_received" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_internal_request_report" model="ir.actions.act_window">
+        <field name="name">IR vs PO vs Receipt</field>
+        <field name="res_model">internal.request.report</field>
+        <field name="view_mode">pivot</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_internal_request_report"
+        name="Reports"
+        parent="internal_request_menu_root"
+        action="action_internal_request_report"
+        sequence="50"/>
+</odoo>
